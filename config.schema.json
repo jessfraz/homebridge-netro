@@ -1,0 +1,116 @@
+{
+  "pluginAlias": "Netro",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "locale": {
+        "title": "Language / Langue",
+        "type": "string",
+        "oneOf": [
+          {
+            "title": "Auto (detect system)",
+            "const": "auto"
+          },
+          {
+            "title": "English",
+            "const": "en"
+          },
+          {
+            "title": "Fran\u00e7ais",
+            "const": "fr"
+          }
+        ],
+        "default": "auto",
+        "description": "UI strings and default accessory names in this language."
+      },
+      "devices": {
+        "title": "Netro Devices / Appareils Netro",
+        "type": "array",
+        "description": "Add one or more Netro devices (Spark/Sprite/Pixie/Stream/Whisperer/Lapland S1).",
+        "items": {
+          "title": "Netro Device",
+          "type": "object",
+          "required": [
+            "serial"
+          ],
+          "properties": {
+            "serial": {
+              "title": "Device Serial (API Key)",
+              "type": "string",
+              "description": "Serial number as shown in the Netro app (acts as API key)."
+            },
+            "name": {
+              "title": "Custom Name (optional)",
+              "type": "string",
+              "description": "Optional label used for logs; accessory names are auto-derived."
+            },
+            "type": {
+              "title": "Device Type",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "Auto (detect)",
+                  "const": "auto"
+                },
+                {
+                  "title": "Controller (Spark/Sprite/Pixie/Stream)",
+                  "const": "controller"
+                },
+                {
+                  "title": "Soil Sensor (Whisperer)",
+                  "const": "sensor"
+                },
+                {
+                  "title": "Lamp (Lapland S1)",
+                  "const": "lamp"
+                }
+              ],
+              "default": "auto",
+              "description": "Pick the device family if auto detection fails."
+            },
+            "includeZones": {
+              "title": "Expose Only These Zones",
+              "type": "array",
+              "description": "List of zone indices to expose (e.g. [1,3]). Leave empty to expose all.",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "defaultDurationMinutes": {
+              "title": "Default Watering Duration (minutes) \u2014 override",
+              "type": "number",
+              "minimum": 1,
+              "default": 5,
+              "description": "Default manual run duration for this device (minutes)."
+            }
+          }
+        },
+        "default": [],
+        "addButtonText": "ADD ANOTHER DEVICE / AJOUTER UN AUTRE APPAREIL"
+      },
+      "defaultDurationMinutes": {
+        "title": "Global Default Watering Duration (minutes)",
+        "type": "number",
+        "minimum": 1,
+        "default": 5,
+        "description": "Used when a device-specific override is not provided."
+      },
+      "pollInterval": {
+        "title": "Status Polling Interval (seconds)",
+        "type": "number",
+        "minimum": 30,
+        "default": 60,
+        "description": "How frequently to poll the Netro API for status updates."
+      },
+      "autoPruneAccessories": {
+        "title": "Auto-prune removed zones/accessories",
+        "type": "boolean",
+        "default": true,
+        "description": "Unregister hidden zones when includeZones changes so Apple Home reflects changes without manual reset."
+      }
+    }
+  }
+}

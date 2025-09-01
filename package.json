@@ -1,0 +1,62 @@
+{
+  "name": "homebridge-netro",
+  "displayName": "Netro",
+  "version": "0.3.2",
+  "description": "Homebridge plugin for Netro (Spark, Sprite, Pixie, Stream, Whisperer, Lapland S1) \u2014 manual watering in minutes, zone filtering, multi-device, FR/EN.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mashgundash/homebridge-netro.git"
+  },
+  "author": "Mash Media",
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "netro",
+    "irrigation",
+    "sprinkler",
+    "sensor",
+    "light"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "homebridge": ">=1.6.0"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "tsconfig.json"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "@types/node": "^20.12.12"
+  },
+  "homebridge": {
+    "pluginType": "platform",
+    "alias": "Netro",
+    "schema": "config.schema.json",
+    "changelog": "https://unpkg.com/homebridge-netro/CHANGELOG.md"
+  },
+  "funding": {
+    "type": "paypal",
+    "url": "https://paypal.me/mashgundash"
+  },
+  "bugs": {
+    "url": "https://github.com/mashgundash/homebridge-netro/issues"
+  },
+  "homepage": "https://github.com/mashgundash/homebridge-netro#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
