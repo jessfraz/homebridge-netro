@@ -1,46 +1,53 @@
 {
   "name": "homebridge-netro",
+  "version": "1.2.2",
   "displayName": "Netro",
-  "version": "0.3.2",
-  "description": "Homebridge plugin for Netro (Spark, Sprite, Pixie, Stream, Whisperer, Lapland S1) \u2014 manual watering in minutes, zone filtering, multi-device, FR/EN.",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mashgundash/homebridge-netro.git"
+  "description": "Homebridge plugin for Netro devices (Spark, Sprite, Pixie, Stream, Whisperer, Lapland S1). English-only UI; manual watering by minutes; zone filtering; multi-device; auto-detection; stable UUIDs.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/platform.test.js"
   },
-  "author": "Mash Media",
+  "files": [
+    "index.js",
+    "platform.js",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "keywords": [
-    "homebridge-plugin",
+    "garden",
     "homebridge",
-    "netro",
+    "homebridge-plugin",
     "irrigation",
-    "sprinkler",
+    "lapland",
+    "light",
+    "netro",
+    "pixie",
     "sensor",
-    "light"
+    "spark",
+    "sprinkler",
+    "sprite",
+    "stream",
+    "watering",
+    "whisperer"
   ],
   "engines": {
     "node": ">=18.0.0",
     "homebridge": ">=1.6.0"
   },
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "files": [
-    "dist",
-    "src",
-    "config.schema.json",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE",
-    "tsconfig.json"
-  ],
-  "scripts": {
-    "build": "tsc -p .",
-    "prepare": "npm run build",
-    "prepublishOnly": "npm run build"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mashgundash/homebridge-netro.git"
   },
-  "devDependencies": {
-    "typescript": "^5.5.4",
-    "@types/node": "^20.12.12"
+  "bugs": {
+    "url": "https://github.com/mashgundash/homebridge-netro/issues"
+  },
+  "homepage": "https://github.com/mashgundash/homebridge-netro#readme",
+  "funding": {
+    "type": "paypal",
+    "url": "https://paypal.me/mashgundash"
   },
   "homebridge": {
     "pluginType": "platform",
@@ -48,15 +55,5 @@
     "schema": "config.schema.json",
     "changelog": "https://unpkg.com/homebridge-netro/CHANGELOG.md"
   },
-  "funding": {
-    "type": "paypal",
-    "url": "https://paypal.me/mashgundash"
-  },
-  "bugs": {
-    "url": "https://github.com/mashgundash/homebridge-netro/issues"
-  },
-  "homepage": "https://github.com/mashgundash/homebridge-netro#readme",
-  "publishConfig": {
-    "access": "public"
-  }
+  "changelog": "https://unpkg.com/homebridge-netro/CHANGELOG.md"
 }
